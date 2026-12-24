@@ -1,0 +1,10 @@
+{
+  "artifacts/ensemble/ensemble_metadata.json": "ee59ef000fa18fcf4f70ef5955c8eb7eaad44eb43e8b7e5531118350fe8b99ee",
+  "artifacts/explainability/gradcam_metadata.json": "b8c8fb4e30475e501828deed880866926e960d8aa8938a5309bca04ca078b7b3",
+  "checkpoints/efficientnet_b7/efficientnet_b7_best.pt": "3d1ae3c47bc1d9a2ba951ed2b8c1c5ae93adc1ff458fa5b58f1371ff2ab36156",
+  "checkpoints/resnet50/resnet50_best.pt": "b12c58c20db9fe57bfbbd3a2e749d80d9c8530022bd29f45fc194eb7eb4378b2",
+  "configs/ensemble_config.yaml": "13666bb39bda14b6df80060adad86018f81c54ef4d18e9bacc242bdfda44ba53",
+  "configs/gradcam_config.yaml": "860476f8acf3df1271a57d8d58665f260e4725ee65be5700c3e19267a78cc503",
+  "checkpoints/segmentation/best.pt": "a2753cfcd0a87aa03be47c60ece40c42740919c6d3eaa842b0f0cdf73f21fe05",
+  "configs/segmentation.json": "833d5fb94e08aa0d1f93064a7d9c57d41d4b99587acbc1368066c04828ee6c0a"
+}

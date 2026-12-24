@@ -1,0 +1,33 @@
+{
+  "files": {
+    "artifacts/segmentation/best.pt": "a2753cfcd0a87aa03be47c60ece40c42740919c6d3eaa842b0f0cdf73f21fe05",
+    "data/segmentation/manifest.json": "68a7f5be500a4a2f454408a45d44e52b83e3d325035810ecab562b39e7538f35",
+    "results/stage11/data.json": "4882f516d55d6e8278f96c197364715f58aec06af85db394dd2e748f0c0e725a",
+    "results/stage11/training/history.csv": "1542685ee00b537fe5d2020fc6cc3a08099b4d3f735bdc09ad80d5c55f226c84",
+    "segmentation/model.py": "507bf7273543c40489a026397a040743315a577192adef43055084c1ced02950",
+    "segmentation/common.py": "4fae67d983e4baa07bad610ab774df1f97d14f9a2807d05d16ae4a2062c9e4f6",
+    "segmentation/measure.py": "eb58a61ac5dbb903321e869a387fd777015c6def63276e3ebe42a56fb6725b35",
+    "segmentation/train.py": "e993c3c30790a770c109a51ca4db7a28378fce4608abc4870d8fda9c8b5a7d41",
+    "segmentation/prepare.py": "6b358f049bd15c0c32d7191a11a472400ace69a6d436f808467af8776cec92b2",
+    "segmentation/evaluate.py": "18b8a607d1970912176eb28497d17597282a94996c0b1bd3814a7a025e1fb01d"
+  },
+  "model": "Stage11 UNet v1",
+  "grid": [
+    160,
+    160
+  ],
+  "threshold": 0.5,
+  "device": "cuda FP32",
+  "batch": 24,
+  "primary": "mean over groups of pooled pixel Dice",
+  "secondary": "unweighted slice mean",
+  "metrics": [
+    "dice",
+    "iou",
+    "precision",
+    "recall"
+  ],
+  "undefined_precision": 0,
+  "postprocessing": "none",
+  "examples": "highest, median rank, lowest validation Dice"
+}

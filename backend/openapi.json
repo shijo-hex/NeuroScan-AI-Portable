@@ -1,0 +1,1436 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Brain Tumor MRI Classification",
+    "description": "Academic research prototype. Not for clinical diagnosis. Only submit brain MRI images. This classifier cannot verify MRI content. Confidence is the largest class probability, not calibrated clinical certainty. Class-logit evidence only. Grad-CAM cannot establish tumor boundaries, size or growth. Upload one JPEG or PNG as file, maximum 10485760 bytes, 4096 pixels per side, 4194304 pixels total. For classic MR use the separate DICOM routes. Examples are illustrative. Check explanations.available before displaying any overlays.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Local service information",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "summary": "Check liveness without executing a model",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ready": {
+      "get": {
+        "summary": "Check loaded inference services",
+        "operationId": "ready_api_v1_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "summary": "Frozen model and input contract",
+        "operationId": "models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "summary": "Classify one MRI without attribution",
+        "description": "Only submit brain MRI images. This classifier cannot verify MRI content. Confidence is the largest class probability, not calibrated clinical certainty.",
+        "operationId": "predict_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "One RGB or grayscale JPEG or PNG"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analysis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/explain": {
+      "post": {
+        "summary": "Classify and explain the shared target with both models",
+        "description": "Only submit brain MRI images. This classifier cannot verify MRI content. Confidence is the largest class probability, not calibrated clinical certainty. Class-logit evidence only. Grad-CAM cannot establish tumor boundaries, size or growth.",
+        "operationId": "explain_api_v1_explain_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "One RGB or grayscale JPEG or PNG"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analysis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "summary": "Combined analysis for local clients",
+        "description": "Only submit brain MRI images. This classifier cannot verify MRI content. Confidence is the largest class probability, not calibrated clinical certainty. Class-logit evidence only. Grad-CAM cannot establish tumor boundaries, size or growth.",
+        "operationId": "analyze_api_v1_analyze_post",
+        "parameters": [
+          {
+            "name": "include_gradcam",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return both PNG overlays",
+              "default": true,
+              "title": "Include Gradcam"
+            },
+            "description": "Return both PNG overlays"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analysis"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "One RGB or grayscale JPEG or PNG"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dicom/inspect": {
+      "post": {
+        "tags": [
+          "Research DICOM"
+        ],
+        "summary": "Inspect one MR series in physical slice order",
+        "description": "Authorized, de-identified classic MR only. Check pixels for identifiers before upload. Repeat files for one series. Up to 64 instances, 8 MiB each, 48 MiB multipart, 8,388,608 pixels total. Uncompressed little endian only. One converted slice only. Brain anatomy, sequence, contrast and similarity to the training JPEGs are unverified. Scores are research outputs, not clinical certainty.",
+        "operationId": "inspect_api_v1_dicom_inspect_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "files": {
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "type": "array",
+                    "maxItems": 64,
+                    "minItems": 1
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inspection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dicom/analyze": {
+      "post": {
+        "tags": [
+          "Research DICOM"
+        ],
+        "summary": "Resubmit the same series and classify one eligible slice",
+        "description": "Authorized, de-identified classic MR only. Check pixels for identifiers before upload. Repeat files for one series. Up to 64 instances, 8 MiB each, 48 MiB multipart, 8,388,608 pixels total. Uncompressed little endian only. One converted slice only. Brain anatomy, sequence, contrast and similarity to the training JPEGs are unverified. Scores are research outputs, not clinical certainty.",
+        "operationId": "analyze_api_v1_dicom_analyze_post",
+        "parameters": [
+          {
+            "name": "slice_number",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 64,
+              "minimum": 1,
+              "description": "One-based ordinal from inspection",
+              "title": "Slice Number"
+            },
+            "description": "One-based ordinal from inspection"
+          },
+          {
+            "name": "include_gradcam",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Gradcam"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Selected"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "files"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/segment": {
+      "post": {
+        "tags": [
+          "Research segmentation"
+        ],
+        "summary": "Segment",
+        "description": "T1 contrast-enhanced brain slices only. Trained on tumor-positive slices of glioma, meningioma and pituitary tumor. May miss lesions or mark healthy tissue. One slice only. No volume, growth or clinical validity.",
+        "operationId": "segment_api_v1_segment_post",
+        "parameters": [
+          {
+            "name": "confirm_t1ce",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Confirm T1Ce"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mask"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "One RGB or grayscale JPEG or PNG"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dicom/segment": {
+      "post": {
+        "tags": [
+          "Research segmentation"
+        ],
+        "summary": "Segment Dicom",
+        "description": "Authorized, de-identified classic MR only. Check pixels for identifiers before upload. Repeat files for one series. Up to 64 instances, 8 MiB each, 48 MiB multipart, 8,388,608 pixels total. Uncompressed little endian only. One converted slice only. Brain anatomy, sequence, contrast and similarity to the training JPEGs are unverified. Scores are research outputs, not clinical certainty. T1 contrast-enhanced brain slices only. Trained on tumor-positive slices of glioma, meningioma and pituitary tumor. May miss lesions or mark healthy tissue. One slice only. No volume, growth or clinical validity.",
+        "operationId": "segment_dicom_api_v1_dicom_segment_post",
+        "parameters": [
+          {
+            "name": "slice_number",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 64,
+              "minimum": 1,
+              "title": "Slice Number"
+            }
+          },
+          {
+            "name": "confirm_t1ce",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Confirm T1Ce"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mask"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed or corrupt input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Size limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid field or option",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Busy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "files"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Analysis": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "partial"
+            ],
+            "title": "Status"
+          },
+          "prediction": {
+            "$ref": "#/components/schemas/Prediction"
+          },
+          "individual_models": {
+            "$ref": "#/components/schemas/Individuals"
+          },
+          "ensemble": {
+            "$ref": "#/components/schemas/Fusion"
+          },
+          "explanations": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "processing_time_ms": {
+            "type": "number",
+            "title": "Processing Time Ms"
+          },
+          "prediction_ms": {
+            "type": "number",
+            "title": "Prediction Ms"
+          },
+          "gradcam_ms": {
+            "type": "number",
+            "title": "Gradcam Ms"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Academic research prototype. Not for clinical diagnosis."
+          },
+          "input_warning": {
+            "type": "string",
+            "title": "Input Warning",
+            "default": "Only submit brain MRI images. This classifier cannot verify MRI content. Confidence is the largest class probability, not calibrated clinical certainty."
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "status",
+          "prediction",
+          "individual_models",
+          "ensemble",
+          "explanations",
+          "processing_time_ms",
+          "prediction_ms",
+          "gradcam_ms"
+        ],
+        "title": "Analysis"
+      },
+      "Error": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "code",
+          "message"
+        ],
+        "title": "Error"
+      },
+      "Explanation": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "target_class": {
+            "type": "string",
+            "title": "Target Class"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "valid",
+              "not_requested",
+              "invalid_map",
+              "capacity",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "resnet50_overlay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resnet50 Overlay"
+          },
+          "efficientnet_b7_overlay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Efficientnet B7 Overlay"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations",
+            "default": "Class-logit evidence only. Grad-CAM cannot establish tumor boundaries, size or growth."
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "target_class",
+          "status"
+        ],
+        "title": "Explanation"
+      },
+      "Fusion": {
+        "properties": {
+          "resnet50_weight": {
+            "type": "number",
+            "const": 0.5,
+            "title": "Resnet50 Weight",
+            "default": 0.5
+          },
+          "efficientnet_b7_weight": {
+            "type": "number",
+            "const": 0.5,
+            "title": "Efficientnet B7 Weight",
+            "default": 0.5
+          },
+          "models_agree": {
+            "type": "boolean",
+            "title": "Models Agree"
+          }
+        },
+        "type": "object",
+        "required": [
+          "models_agree"
+        ],
+        "title": "Fusion"
+      },
+      "Individuals": {
+        "properties": {
+          "resnet50": {
+            "$ref": "#/components/schemas/Prediction"
+          },
+          "efficientnet_b7": {
+            "$ref": "#/components/schemas/Prediction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resnet50",
+          "efficientnet_b7"
+        ],
+        "title": "Individuals"
+      },
+      "Inspection": {
+        "properties": {
+          "modality": {
+            "type": "string",
+            "title": "Modality",
+            "default": "MR"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "columns": {
+            "type": "integer",
+            "title": "Columns"
+          },
+          "spacing_mm": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Spacing Mm"
+          },
+          "step_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Mm"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "plane": {
+            "type": "string",
+            "title": "Plane"
+          },
+          "pixel_format": {
+            "type": "string",
+            "title": "Pixel Format"
+          },
+          "acquisition": {
+            "type": "string",
+            "title": "Acquisition"
+          },
+          "contrast": {
+            "type": "string",
+            "title": "Contrast"
+          },
+          "transforms": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Transforms"
+          },
+          "slices": {
+            "items": {
+              "$ref": "#/components/schemas/SliceInfo"
+            },
+            "type": "array",
+            "title": "Slices"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning",
+            "default": "One converted slice only. Brain anatomy, sequence, contrast and similarity to the training JPEGs are unverified. Scores are research outputs, not clinical certainty."
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "rows",
+          "columns",
+          "spacing_mm",
+          "step_mm",
+          "width",
+          "height",
+          "plane",
+          "pixel_format",
+          "acquisition",
+          "contrast",
+          "transforms",
+          "slices"
+        ],
+        "title": "Inspection"
+      },
+      "Mask": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "modality": {
+            "type": "string",
+            "title": "Modality",
+            "default": "T1 post-contrast brain MRI"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning",
+            "default": "T1 contrast-enhanced brain slices only. Trained on tumor-positive slices of glioma, meningioma and pituitary tumor. May miss lesions or mark healthy tissue. One slice only. No volume, growth or clinical validity."
+          },
+          "mask_png": {
+            "type": "string",
+            "title": "Mask Png"
+          },
+          "overlay_png": {
+            "type": "string",
+            "title": "Overlay Png"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "foreground_pixels": {
+            "type": "integer",
+            "title": "Foreground Pixels"
+          },
+          "area_mm2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Mm2"
+          },
+          "source_sha256": {
+            "type": "string",
+            "title": "Source Sha256"
+          },
+          "slice_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slice Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "model_version",
+          "mask_png",
+          "overlay_png",
+          "width",
+          "height",
+          "foreground_pixels",
+          "area_mm2",
+          "source_sha256",
+          "slice_number"
+        ],
+        "title": "Mask"
+      },
+      "Prediction": {
+        "properties": {
+          "class_id": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Class Id"
+          },
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "glioma",
+              "meningioma",
+              "no_tumor",
+              "pituitary"
+            ],
+            "title": "Class Name"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "class_id",
+          "class_name",
+          "confidence",
+          "probabilities"
+        ],
+        "title": "Prediction"
+      },
+      "Selected": {
+        "properties": {
+          "slice_number": {
+            "type": "integer",
+            "title": "Slice Number"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "png_sha256": {
+            "type": "string",
+            "title": "Png Sha256"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning",
+            "default": "One converted slice only. Brain anatomy, sequence, contrast and similarity to the training JPEGs are unverified. Scores are research outputs, not clinical certainty."
+          },
+          "result": {
+            "$ref": "#/components/schemas/Analysis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slice_number",
+          "count",
+          "png_sha256",
+          "result"
+        ],
+        "title": "Selected"
+      },
+      "SliceInfo": {
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "title": "Ordinal"
+          },
+          "offset_mm": {
+            "type": "number",
+            "title": "Offset Mm"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "scaling": {
+            "type": "string",
+            "title": "Scaling"
+          },
+          "preview_png": {
+            "type": "string",
+            "title": "Preview Png"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ordinal",
+          "offset_mm",
+          "eligible",
+          "reason",
+          "scaling",
+          "preview_png"
+        ],
+        "title": "SliceInfo"
+      }
+    }
+  }
+}

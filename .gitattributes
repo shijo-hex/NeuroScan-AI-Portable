@@ -1,0 +1,8 @@
+# Hash-pinned assets must retain their exact bytes across Git checkouts.
+configs/*.yaml -text
+artifacts/**/*.json -text
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+configs/segmentation.json -text

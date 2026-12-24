@@ -1,0 +1,31 @@
+{
+  "ready": {
+    "models_loaded": true,
+    "ensemble": true,
+    "gradcam": true,
+    "device": "cuda",
+    "status": "ready"
+  },
+  "synthetic": true,
+  "invalidUpload": 400,
+  "singleMatchesSelected": true,
+  "offsets": [
+    0,
+    4,
+    8
+  ],
+  "ordinal": 2,
+  "sha256": "5d7f306573a7efd7537d6bc2c36f15c10144c1860cba9de7cdb60101f3df1d21",
+  "modelAndEnsembleProbabilitiesEqualToPNG": true,
+  "bothMapsByteIdenticalToPNG": true,
+  "camDimensions": [
+    224,
+    192
+  ],
+  "pdfImages": 3,
+  "pdfAndUiTopProbabilitiesMatch": true,
+  "historyClearedByReload": true,
+  "remote": [],
+  "issues": [],
+  "processing_ms": 432.0780000416562
+}

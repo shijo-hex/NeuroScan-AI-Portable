@@ -1,0 +1,66 @@
+.seg {
+  display: grid;
+  gap: 14px;
+}
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.seg figcaption {
+  padding-bottom: 7px;
+  font-weight: 600;
+}
+.seg img {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 32vw, 420px);
+  object-fit: contain;
+  background: #030609;
+  border-radius: 12px;
+}
+.seg-layer {
+  position: relative;
+}
+.seg-layer span {
+  position: absolute;
+  inset: 0;
+  mask-mode: luminance;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+  background: #ff7324;
+}
+.seg-tools,
+.seg label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.seg-tools {
+  justify-content: space-between;
+}
+.seg i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #ff7324;
+  margin-right: 8px;
+}
+.seg input,
+.dc input {
+  accent-color: var(--accent);
+}
+.seg button {
+  justify-self: start;
+}
+.seg [role='alert'] {
+  color: var(--warn);
+}
+@media (max-width: 680px) {
+  .seg-grid {
+    grid-template-columns: 1fr;
+  }
+}

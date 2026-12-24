@@ -1,0 +1,12 @@
+seed: 42
+samples: 30
+per_category: 4
+opacity: 0.48
+colormap: inferno
+repeat_atol: 0.00001
+cached_probability_atol: 0.005
+deletion_fraction: 0.10
+probe_count: 4
+layers:
+  resnet50: backbone.layer4[-1]
+  efficientnet_b7: backbone.features[-1]
